@@ -109,25 +109,22 @@ html[lang=en] .evr:nth-child(even){direction:rtl}html[lang=en] .evr:nth-child(ev
 html[lang=en] .q{font-weight:500}
 #mb{display:none;width:46px;height:46px;border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;place-items:center;opacity:.9}
 
-/* nav v2 */
+/* nav active v3 */
 @media(min-width:1001px){
- nav{top:14px;inset-inline:0;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
- nav .w{height:68px;border-radius:22px;padding-inline:18px 14px;background:#06173a4d;border:1px solid #ffffff1f;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);transition:background .4s,border-color .4s,box-shadow .4s}
- nav.s .w,body:not(.home) nav .w{background:#f8f2e8e6;border-color:#d6c09a55;box-shadow:0 18px 40px -26px #0b214966}
- nav ul{position:relative;gap:2px}
- nav ul a{position:relative;padding:10px 14px 12px;border-radius:12px;opacity:.78;font-weight:500;background:none!important;transition:opacity .25s,color .25s}
- nav ul a:hover{opacity:1}
- nav ul a:before{content:"";position:absolute;inset-inline:14px;bottom:6px;height:1.5px;border-radius:2px;background:var(--sand);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
- nav ul a:hover:before{transform:scaleX(1)}
- nav ul a[aria-current]{opacity:1;background:none!important;color:inherit!important;font-weight:700}
- nav ul a[aria-current]:before{transform:scaleX(0)!important}
- nav ul .ind{position:absolute;bottom:-1px;left:0;width:34px;height:10px;pointer-events:none;transform:translateX(var(--ix,0));transition:transform .55s cubic-bezier(.65,0,.2,1),opacity .3s;opacity:0}
+ nav ul{position:relative}
+ nav ul a[aria-current]{background:none!important;color:inherit!important;font-weight:700;position:relative;z-index:1}
+ nav ul .ind{position:absolute;top:0;left:0;height:100%;width:var(--iw,0);transform:translateX(var(--ix,0));transition:transform .55s cubic-bezier(.65,0,.2,1),width .55s cubic-bezier(.65,0,.2,1),opacity .3s;opacity:0;pointer-events:none;z-index:0;border-radius:12px;overflow:hidden;
+  background:linear-gradient(180deg,#d6c09a14,#d6c09a33);box-shadow:inset 0 0 0 1px #d6c09a66}
  nav ul .ind.on{opacity:1}
- nav ul .ind svg{width:100%;height:100%;display:block;fill:var(--sand);filter:drop-shadow(0 0 6px #d6c09a99)}
- nav ul .ind:before{content:"";position:absolute;inset-inline:-18px;bottom:0;height:1.5px;background:linear-gradient(90deg,transparent,var(--sand),transparent);opacity:.7}
- nav .apply{border-radius:14px!important}
- nav .lgb{border-radius:14px!important}
+ nav ul .ind svg{position:absolute;inset-inline:0;bottom:0;width:100%;height:40%;display:block}
+ nav ul .ind svg .a{fill:#d6c09a;opacity:.22}
+ nav ul .ind svg .b{fill:none;stroke:#d6c09a;stroke-width:1;opacity:.75}
+ nav ul .ind:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,#ffffff40,transparent);animation:shn 4.5s ease-in-out infinite}
+ nav.s ul .ind,body:not(.home) nav ul .ind{background:linear-gradient(180deg,#d6c09a26,#d6c09a5c);box-shadow:inset 0 0 0 1px #b8975f66}
+ nav.s ul .ind svg .a,body:not(.home) nav ul .ind svg .a{fill:#b8975f;opacity:.4}
+ nav.s ul .ind svg .b,body:not(.home) nav ul .ind svg .b{stroke:#9a7843}
 }
+@keyframes shn{0%,60%{left:-50%}100%{left:130%}}
 @media(max-width:1000px){nav ul .ind{display:none}}
 @media(max-width:1000px){
   #mb{display:grid;position:relative;z-index:2}
@@ -161,7 +158,7 @@ body.lock{overflow:hidden}
     <li><a href="#about">من نحن</a></li>
     <li class="mo"><a href="#join">تطوّع وانضم إلينا</a></li>
     <li class="ml"><button class="mlb" id="lang2" type="button">English</button></li>
-    <li class="ind" aria-hidden="true"><svg viewBox="0 0 40 12"><path d="M0 12 L4 9 L7 9 L10 5 L13 5 L15 2 L16 1 L30 .6 L31 3.5 L33 4 L35 8 L40 12Z"/></svg></li>
+    <li class="ind" aria-hidden="true"><svg viewBox="0 0 120 30" preserveAspectRatio="none"><path class="a" d="M0 30 L0 24 C10 22 16 21 22 21 L30 16 L38 15.5 L44 9 L50 8.5 L56 3 L86 2 L89 8 L94 9 L98 16 L104 17 L110 22 L120 23 L120 30Z"/><path class="b" d="M0 24 C10 22 16 21 22 21 L30 16 L38 15.5 L44 9 L50 8.5 L56 3 L86 2 L89 8 L94 9 L98 16 L104 17 L110 22 L120 23"/></svg></li>
   </ul>
   <div class="end" style="display:flex;gap:10px;align-items:center"><button id="lang" class="lgb" type="button" aria-label="English">EN</button><a class="btn apply" href="#join" style="min-height:44px;padding:0 18px;font-size:15px">تطوّع معنا</a><button id="mb" aria-label="القائمة" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="m1" d="M4 7h16M4 12h10M4 17h16"/><path class="m2" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 </div></nav>
@@ -1140,7 +1137,7 @@ const PI={star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6
 const T={activities:["الأنشطة والفعاليات","star","أنشطتنا","مبادرات وفعاليات نصنع فيها الأثر على أرض الواقع."],departments:["الأقسام","grid","هيكلنا","أقسام متكاملة تعمل بروح فريق واحد."],members:["أعضاء الفريق","users","عائلة طويق","القادة اللي يصنعون الأثر ويطوّرون المتطوعين."],achievements:["الإنجازات","trophy","حصادنا","أرقام ومحطات نفتخر فيها من عامنا الأول."],about:["من نحن","eye","تعرّف علينا","فريق شبابي تطوعي انطلق من جدة في ديسمبر 2025."],join:["تطوّع وانضم إلينا","hand","انضم إلينا","طريقين للمشاركة: تطوّع في فعالياتنا أو انضم لفريقنا الإداري."],cast:["طويق كاست","mic","بودكاست","حوارات وتجارب ملهمة مع ضيوف مختلفين."]};
 const tx=x=>LANG==='en'?(DICT[x]||x):x;
 const pbFill=v=>{if(!T[v])return;$('pbt').textContent=tx(T[v][0]);$('pbs').textContent=tx(T[v][2]);$('pbp').textContent=tx(T[v][3]);$('pbic').innerHTML=PI[T[v][1]]};
-function moveInd(){const ind=document.querySelector('nav ul .ind');if(!ind)return;const a=document.querySelector('nav ul a[aria-current]');if(!a||getComputedStyle(ind).display==='none'){ind.classList.remove('on');return}const ul=ind.parentElement.getBoundingClientRect(),r=a.getBoundingClientRect();ind.style.setProperty('--ix',(r.left-ul.left+r.width/2-17)+'px');ind.classList.add('on')}
+function moveInd(){const ind=document.querySelector('nav ul .ind');if(!ind)return;const a=document.querySelector('nav ul a[aria-current]');if(!a||getComputedStyle(ind).display==='none'){ind.classList.remove('on');return}const ul=ind.parentElement.getBoundingClientRect(),r=a.getBoundingClientRect();ind.style.setProperty('--ix',(r.left-ul.left)+'px');ind.style.setProperty('--iw',r.width+'px');ind.classList.add('on')}
 addEventListener('resize',()=>moveInd());
 const secs=document.querySelectorAll('[data-v]'),links=document.querySelectorAll('nav ul a'),wipe=$('wipe'),nv=$('nv'),mb=$('mb');
 document.documentElement.classList.add('rt');
