@@ -869,14 +869,13 @@ details.lpx{display:block}
 #org .odp b{display:block;text-align:center;font-family:"Cairo";font-size:20px;color:var(--navy);margin-bottom:16px}
 #org .odp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
 #org .odp ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-#org .odp>div{padding:30px}#org .odp b{font-size:24px;margin-bottom:22px}#org .odp ul{gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+#org .odp>div{padding:24px}#org .odp b{font-size:21px;margin-bottom:18px}#org .odp ul{gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
 #org .odp li{padding:22px;gap:14px;border-radius:22px}
 #org .odh{font-size:18px;padding-bottom:14px}#org .odh svg{width:26px;height:26px}
-#org .odp ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
-#org .odp li{padding:26px;gap:16px}
-#org .odh{font-size:20px}
-#org .odm{gap:16px}#org .odm .av.sm{width:68px;height:68px;font-size:26px;border-width:3px}
-#org .odp .odm b{font-size:19px}#org .odp .odm small{font-size:15px;margin-top:2px}#org .odp .odh{font-size:20px}
+#org .odp ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+#org .odp li{padding:18px;gap:12px}
+#org .odm{gap:12px}#org .odm .av.sm{width:48px;height:48px;font-size:19px;border-width:2px}
+#org .odp .odm b{font-size:16px}#org .odp .odm small{font-size:13px}#org .odp .odh{font-size:17px}
 #org .odp li{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;color:var(--navy)}
 #org .odh{display:flex;align-items:center;gap:10px;font-weight:700;padding-bottom:10px;border-bottom:1px solid var(--line)}
 #org .odh svg{color:var(--sand2);flex:none}
@@ -1260,7 +1259,7 @@ const LD=[
 ];
 const ini=n=>n.trim()[0];
 const PH={'سيف الغامدي':'m-saif','لجين سالم':'m-lujain','خالد الشمراني':'m-khalid','آدم البكري':'m-adam','سارة البترجي':'m-sara','مشاعل الشاعري':'m-mashael','رشاد قاري':'m-rashad','فهد الصقري':'m-fahad','مهند قاري':'m-muhannad2','محمد فضل':'m-mfadl','محمد إياد':'m-mfadl','نوف قيسي':'m-nouf'};
-const PHS={'مشاعل الشاعري':'m-mashael-sm'};
+const PHS={'مشاعل الشاعري':'m-mashael-far'};
 const LOGO_AV=[];
 const av=(n,c='av')=>LOGO_AV.includes(n)?`<div class="${c} lgav"><img src="img/logo-w.svg" alt="${n}" loading="lazy"></div>`:PH[n]?`<div class="${c} ph"><img src="img/${(c.includes('sm')&&PHS[n])||PH[n]}.jpg" alt="${n}" loading="lazy"></div>`:`<div class="${c}">${ini(n)}</div>`;
 const mcard=([n,r,li,bio])=>`<div class="mc">${av(n)}<h3>${n}</h3><small>${r}</small>${bio||li?`<div class="mact">${bio?`<button type="button" class="mbt" aria-expanded="false">النبذة <i aria-hidden="true">+</i></button>`:''}${li?`<a class="mli" href="${li}" target="_blank" rel="noopener" aria-label="لينكدإن">${I.linkedin}</a>`:''}</div>`:''}${bio?`<p class="mbp" hidden>${bio}</p>`:''}</div>`;
