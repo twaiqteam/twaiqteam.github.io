@@ -467,6 +467,10 @@ html[dir=ltr] .moon{left:auto;right:46%}
   <div class="hd"><div><div class="bars"><i></i><i></i><i></i></div><h2>أحدث الأخبار</h2><p>آخر ما شاركنا فيه من فعاليات ومبادرات.</p></div><a class="btn n" href="#activities">كل الأنشطة</a></div>
   <div class="ng" id="news"></div>
 </div></section>
+<section class="orgs" data-v="home"><div class="w">
+  <div class="hd"><div><div class="bars"><i></i><i></i><i></i></div><h2>الهيكلة التشغيلية</h2><p>من القيادة إلى الأقسام، بالتدرّج.</p></div><a class="btn n" href="#members">أعضاء الفريق</a></div>
+  <div id="org"></div>
+</div></section>
 
 <style>
 .about{background:var(--soft);position:relative;overflow:hidden}
@@ -850,6 +854,13 @@ details.lpx{display:block}
 #org .on{position:relative;width:min(100%,300px);padding-top:48px}
 #org .on:first-child{padding-top:0}
 #org .on:not(:first-child)::before,#org .odp::before{content:"";position:absolute;top:0;left:50%;width:3px;height:48px;margin-left:-1.5px;background:var(--sand);border-radius:2px}
+#org .mc{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:start;padding:14px 20px;border-radius:20px}
+#org .mc .av{grid-row:1/3;width:58px;height:58px;margin:0;font-size:24px;border-width:3px}
+#org .mc h3{align-self:end}#org .mc small{align-self:start}
+#org .mc h3{font-size:18px;margin:0}#org .mc small{margin-top:2px}
+#org .on{width:min(100%,340px);padding-top:36px}
+#org .on:not(:first-child)::before,#org .odp::before{height:36px!important}
+#org .odp{padding-top:36px}
 #org .on:first-child .mc{background:var(--navy);border-color:var(--navy)}
 #org .on:first-child .mc h3{color:#fff}#org .on:first-child .mc small{color:var(--sand)}
 #org .odp{position:relative;width:100%;padding-top:48px}
@@ -873,8 +884,6 @@ details.lpx{display:block}
   <div class="hd"><div><div class="bars"><i></i><i></i><i></i></div><h2>الإدارة المؤسسة</h2><p>الفريق الذي يقود طويق ويرسم توجهه.</p></div></div>
   <div class="mg" id="mg"></div>
   <div id="sg" hidden></div>
-  <div class="hd" style="margin-top:80px"><div><div class="bars"><i></i><i></i><i></i></div><h2>الهيكلة التشغيلية</h2><p>من القيادة إلى الأقسام، بالتدرّج.</p></div></div>
-  <div id="org"></div>
   <div class="hd" style="margin-top:80px"><div><div class="bars"><i></i><i></i><i></i></div><h2>القادة والنواب</h2><p>قادة الأقسام ونوابهم.</p></div></div>
   <div class="lg" id="lg"></div>
   <div class="gal"><img src="img/p-all.jpg" alt="أعضاء الفريق" loading="lazy"><img src="img/p-v1.jpg" alt="متطوعة من الفريق" loading="lazy"><img src="img/p-lav-s.jpg" alt="متطوعو طويق في لافندر" loading="lazy"><img src="img/p-vx-group.jpg" alt="فريق طويق في شعبنة | Vertex 33" loading="lazy"><img src="img/p-lav-m.jpg" alt="متطوع من طويق في سوق لافندر" loading="lazy"></div>
