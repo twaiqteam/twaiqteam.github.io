@@ -1259,7 +1259,7 @@ const LD=[
 ];
 const ini=n=>n.trim()[0];
 const PH={'سيف الغامدي':'m-saif','لجين سالم':'m-lujain','خالد الشمراني':'m-khalid','آدم البكري':'m-adam','سارة البترجي':'m-sara','مشاعل الشاعري':'m-mashael-mid','رشاد قاري':'m-rashad','فهد الصقري':'m-fahad','مهند قاري':'m-muhannad2','محمد فضل':'m-mfadl','محمد إياد':'m-mfadl','نوف قيسي':'m-nouf'};
-const PHS={'مشاعل الشاعري':'m-mashael-org'};
+const PHS={'مشاعل الشاعري':'m-mashael-c'};
 const LOGO_AV=[];
 const av=(n,c='av')=>LOGO_AV.includes(n)?`<div class="${c} lgav"><img src="img/logo-w.svg" alt="${n}" loading="lazy"></div>`:PH[n]?`<div class="${c} ph"><img src="img/${(c.includes('sm')&&PHS[n])||PH[n]}.jpg" alt="${n}" loading="lazy"></div>`:`<div class="${c}">${ini(n)}</div>`;
 const mcard=([n,r,li,bio])=>`<div class="mc">${av(n)}<h3>${n}</h3><small>${r}</small>${bio||li?`<div class="mact">${bio?`<button type="button" class="mbt" aria-expanded="false">النبذة <i aria-hidden="true">+</i></button>`:''}${li?`<a class="mli" href="${li}" target="_blank" rel="noopener" aria-label="لينكدإن">${I.linkedin}</a>`:''}</div>`:''}${bio?`<p class="mbp" hidden>${bio}</p>`:''}</div>`;
