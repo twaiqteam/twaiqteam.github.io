@@ -845,6 +845,23 @@ details.lpx{display:block}
 .bio p{margin:0 0 8px;font-size:15px;line-height:1.75;color:var(--mute)}
 .bio a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;font-size:14px;font-weight:600}.lp small{color:var(--sand2);font-weight:700}
 @media(max-width:1000px){.mg{grid-template-columns:1fr 1fr}}
+/* هيكلة الفريق بالتدرّج */
+#mg{display:flex;flex-direction:column;align-items:center;gap:0}
+#mg .tr{display:flex;justify-content:center;gap:20px;width:100%;position:relative;padding-top:48px}
+#mg .tr:first-child{padding-top:0}
+#mg .tr .mc{position:relative;width:min(100%,300px)}
+#mg .tr:not(:first-child):not(.many)::before{content:"";position:absolute;top:0;left:50%;width:3px;height:48px;margin-left:-1.5px;background:var(--sand);border-radius:2px}
+#mg .tr.many{max-width:calc(var(--n)*260px + (var(--n) - 1)*20px)}
+#mg .tr.many .mc{flex:1 1 0;width:auto}
+#mg .tr.many::before{content:"";position:absolute;top:0;left:50%;width:3px;height:24px;margin-left:-1.5px;background:var(--sand);border-radius:2px}
+#mg .tr.many .mc::before{content:"";position:absolute;top:-24px;left:50%;width:3px;height:24px;margin-left:-1.5px;background:var(--sand)}
+#mg .tr.many .mc:not(:last-child)::after{content:"";position:absolute;top:-24px;inset-inline-start:50%;width:calc(100% + 20px);height:3px;background:var(--sand)}
+#mg .tr:first-child .mc{background:var(--navy);border-color:var(--navy)}
+#mg .tr:first-child .mc h3{color:#fff}#mg .tr:first-child .mc small{color:var(--sand)}
+#mg .lvl{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:10px;letter-spacing:.3px}
+#mg .tr:first-child .lvl{color:#f6f0e6aa}
+.tline{width:3px;height:56px;margin:0 auto;background:var(--sand);border-radius:2px}
+@media(max-width:700px){#mg .tr.many{flex-wrap:wrap;max-width:none;padding-top:48px}#mg .tr.many::before{height:48px}#mg .tr.many .mc{flex:0 0 calc(50% - 10px)}#mg .tr.many .mc::before,#mg .tr.many .mc::after{display:none}}
 @media(max-width:480px){.mg{grid-template-columns:1fr}}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px}
 .gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}
@@ -855,7 +872,8 @@ details.lpx{display:block}
   <div class="hd"><div><div class="bars"><i></i><i></i><i></i></div><h2>الإدارة المؤسسة</h2><p>الفريق الذي يقود طويق ويرسم توجهه.</p></div></div>
   <div class="mg" id="mg"></div>
   <div id="sg" hidden></div>
-  <div class="hd" style="margin-top:80px"><div><div class="bars"><i></i><i></i><i></i></div><h2>القادة والنواب</h2><p>قادة الأقسام ونوابهم.</p></div></div>
+  <div class="tline" aria-hidden="true"></div>
+  <div class="hd" style="margin-top:24px"><div><div class="bars"><i></i><i></i><i></i></div><h2>القادة والنواب</h2><p>قادة الأقسام ونوابهم.</p></div></div>
   <div class="lg" id="lg"></div>
   <div class="gal"><img src="img/p-all.jpg" alt="أعضاء الفريق" loading="lazy"><img src="img/p-v1.jpg" alt="متطوعة من الفريق" loading="lazy"><img src="img/p-lav-s.jpg" alt="متطوعو طويق في لافندر" loading="lazy"><img src="img/p-vx-group.jpg" alt="فريق طويق في شعبنة | Vertex 33" loading="lazy"><img src="img/p-lav-m.jpg" alt="متطوع من طويق في سوق لافندر" loading="lazy"></div>
 </div></section>
@@ -1204,8 +1222,8 @@ const X=[["سيف الغامدي","الرئيس التنفيذي"],["خالد ا
 const LD=[
   [1,[["آدم البكري","قائد القسم",["","","https://www.linkedin.com/in/adam-albakri-a38a60350"]],["مشاعل الشاعري","نائبة القسم",["طالبة في تخصص المالية، أؤمن بقيمة المبادرة وبأن كل تجربة جديدة فرصة لإثراء معرفتي وتطوير مهاراتي. أجد شغفي في تنظيم الأنشطة والعمل بروح الفريق، وقد تنامى اهتمامي بالقيادة والعمل التطوعي وإدارة المشاريع.","أشغل حاليًا منصب نائبة قسم التخطيط في فريق طويق التطوعي، وأطمح إلى مواصلة التعلّم والإسهام في مبادرات تصنع أثرًا حقيقيًا.","https://www.linkedin.com/in/mashael-alshaeri-987a61265"]]]],
   [2,[["لينا الفهيد","قائدة القسم"]]],
-  [3,[["أحمد أبو رديف","قائد القسم"],["فهد الصقري","نائب القسم",["نائب قائد قسم الإعلام في طويق، وطالب على مشارف التخرج في علوم البحار (الفيزياء البحرية).","يجمع بين الدقة العلمية والحس الإبداعي؛ تدرّب في قسم النمذجة العددية بالمركز الوطني للأرصاد، ويوظّف شغفه بالبيانات وصناعة المحتوى في إبراز أثر الفريق ورواية قصصه. بين أرقام البحار وصناعة المحتوى",""]]]],
   [4,[["جوري السلمي","قائدة القسم"],["ملاذ راجح","نائبة القسم"]]],
+  [3,[["أحمد أبو رديف","قائد القسم"],["فهد الصقري","نائب القسم",["نائب قائد قسم الإعلام في طويق، وطالب على مشارف التخرج في علوم البحار (الفيزياء البحرية).","يجمع بين الدقة العلمية والحس الإبداعي؛ تدرّب في قسم النمذجة العددية بالمركز الوطني للأرصاد، ويوظّف شغفه بالبيانات وصناعة المحتوى في إبراز أثر الفريق ورواية قصصه. بين أرقام البحار وصناعة المحتوى",""]]]],
   [5,[["رشاد قاري","قائد القسم",["طالب إدارة السفر والسياحة بجامعة الملك عبدالعزيز، مهتم بالقيادة والإدارة وريادة الأعمال وتنظيم الفعاليات والعمل التطوعي، ويسعى دائمًا لتطوير مهاراته وصناعة أثر إيجابي.","","https://www.linkedin.com/in/rashad-qari-chdt-9a6907340"]],["محمد إياد","نائب القسم",["نائب قائد قسم شؤون المتطوعين، يمتلك خبرة عملية في تنظيم الفعاليات وإدارة الفرق التطوعية والتواصل مع الشركاء. توسعت خبرته الإدارية من خلال عمله في قسم العلاقات لدى فريق طويق التطوعي ومشاركته في نادي ريادة الأعمال بجامعة الملك عبدالعزيز.","يتميز بروح المبادرة والقدرة على التنسيق الميداني، وبناء علاقات إيجابية تضمن نجاح العمل الجماعي.",""]]]],
   [6,[["دانة عدنان","قائدة القسم"],["نوف قيسي","نائبة القسم",["طالبة في تخصص الاقتصاد، مهتمة بالقطاع المالي والمصرفي والتحليل الاقتصادي وتحليل البيانات.","لديها خبرة في العمل التطوعي والأنشطة الطلابية من خلال المشاركة في اللجان المالية والمبيعات والموارد البشرية والعلاقات العامة، مما أتاح لها اكتساب مهارات في تنظيم البيانات وإعداد التقارير والعمل ضمن الفريق.","https://www.linkedin.com/in/nouf-ibrahim-95a262265"]]]],
   [7,[["لجين سالم","قائدة القسم"],["مهند قاري","نائب القسم",["نائب قائد الإدارة المختصة بالفعاليات في طويق، وطالب قانون في سنته الأخيرة، وصاحب مشروع تجاري خاص.","شغوف بالتنظيم والعمل الميداني وإدارة التفاصيل اللوجستية، يوازن بين التخطيط المحكم والمرونة في التنفيذ ليصل بفعاليات الفريق إلى أفضل صورة ممكنة.","https://www.linkedin.com/in/muhanned-qari-341313425"]]]]
@@ -1215,7 +1233,9 @@ const PH={'آدم البكري':'m-adam','سارة البترجي':'m-sara','م�
 const PHS={'مشاعل الشاعري':'m-mashael-sm'};
 const LOGO_AV=[];
 const av=(n,c='av')=>LOGO_AV.includes(n)?`<div class="${c} lgav"><img src="img/logo-w.svg" alt="${n}" loading="lazy"></div>`:PH[n]?`<div class="${c} ph"><img src="img/${(c.includes('sm')&&PHS[n])||PH[n]}.jpg" alt="${n}" loading="lazy"></div>`:`<div class="${c}">${ini(n)}</div>`;
-$('mg').innerHTML=X.map(([n,r,li])=>`<div class="mc">${av(n)}<h3>${n}</h3><small>${r}</small>${li?`<a class="mli" href="${li}" target="_blank" rel="noopener" aria-label="لينكدإن">${I.linkedin}</a>`:''}</div>`).join('');
+const mcard=([n,r,li])=>`<div class="mc">${av(n)}<h3>${n}</h3><small>${r}</small>${li?`<a class="mli" href="${li}" target="_blank" rel="noopener" aria-label="لينكدإن">${I.linkedin}</a>`:''}</div>`;
+const TR=[[X[0]],[X[1]],[X[2]],X.slice(3)];
+$('mg').innerHTML=TR.map(r=>`<div class="tr${r.length>1?' many':''}" style="--n:${r.length}">${r.map(mcard).join('')}</div>`).join('');
 $('sg').innerHTML=[["عبدالله القرني","مشرف التخطيط"],["محمد إسماعيل","مشرف الإعلام"]].map(([n,r])=>`<div class="mc">${av(n)}<h3>${n}</h3><small>${r}</small></div>`).join('');
 $('lg').innerHTML=LD.map(([d,ps])=>`<div class="lc"><h3>${ic(D[d][2]).replace('width="32" height="32"','width="24" height="24"')}${D[d][0]}</h3>${ps.map(([n,r,x])=>x&&!x[0]?`<div class="lp">${av(n)}<div style="flex:1"><strong>${n}</strong><small>${r}</small></div><a class="lli" href="${x[2]}" target="_blank" rel="noopener" aria-label="لينكدإن">${I.linkedin}</a></div>`:x?`<details class="lp lpx"><summary>${av(n)}<div style="flex:1"><strong>${n}</strong><small>${r} · اضغط للنبذة</small></div><i aria-hidden="true">+</i></summary><div class="bio"><p>${x[0]}</p>${x[1]?`<p>${x[1]}</p>`:''}${x[2]?`<a href="${x[2]}" target="_blank" rel="noopener">${I.linkedin} لينكدإن</a>`:''}</div></details>`:`<div class="lp">${av(n)}<div><strong>${n}</strong><small>${r}</small></div></div>`).join('')}</div>`).join('');
 const SV={star:'<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.75 5.9 6.45.75-4.8 4.4 1.3 6.35L12 17l-5.7 3.2 1.3-6.35-4.8-4.4 6.45-.75z"/></svg>',trophy:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.5 4M17 6h2.5a2.5 2.5 0 0 1-2.5 4"/><path d="M12 14v3M8.5 20h7M9.5 17h5v3h-5z"/></svg>',spark:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z"/></svg>'};
