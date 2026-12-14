@@ -146,6 +146,19 @@ html[dir=ltr] .hh .l2:after{content:"";position:absolute;inset-inline:6%;bottom:
 .badge2{border-radius:8px!important;border-color:#d6c09a66!important}
 .badge2 i{border-radius:2px!important}
 </style>
+<script>
+/* تحديث تلقائي: إذا كان عند الزائر نسخة قديمة محفوظة، يجيب الأحدث بنفسه */
+(function(){try{
+  var mine=Date.parse(document.lastModified)||0;
+  fetch(location.pathname+'?fresh='+Date.now(),{method:'HEAD',cache:'no-store'}).then(function(r){
+    var lm=Date.parse(r.headers.get('last-modified')||'')||0;
+    if(lm&&mine&&lm-mine>2000){
+      var k='twq-reload-'+lm;
+      if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.reload();}
+    }
+  }).catch(function(){});
+}catch(e){}})();
+</script>
 </head>
 <body>
 
